@@ -19,6 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Service for orders actions
+ */
 @Service
 public class OrderServiceImpl implements OrderService {
 
@@ -39,7 +42,7 @@ public class OrderServiceImpl implements OrderService {
      */
     @Override
     @Transactional
-    public OrderDTO create(OrderDTO orderDTO) {
+    public OrderDTO create(OrderDTO orderDTO) throws ResourceNotFoundException {
         Optional<OfficeEntity> officeEntity = officeRepository.findById(orderDTO.getOffice().getId());
         if (officeEntity.isEmpty()) {
             throw new ResourceNotFoundException("Office not found");
@@ -65,7 +68,7 @@ public class OrderServiceImpl implements OrderService {
      * @return order
      */
     @Override
-    public OrderDTO getById(Long id) {
+    public OrderDTO getById(Long id) throws ResourceNotFoundException {
         //validate order id
         Optional<OrderEntity> order = orderRepository.findById(id);
         if (order.isEmpty()) {
@@ -85,7 +88,7 @@ public class OrderServiceImpl implements OrderService {
      * @return updated order
      */
     @Override
-    public OrderDTO update(OrderDTO orderDTO) {
+    public OrderDTO update(OrderDTO orderDTO) throws ResourceNotFoundException {
         //validate order
         Optional<OrderEntity> optionalOrderEntity = orderRepository.findById(orderDTO.getId());
         if (optionalOrderEntity.isEmpty()) {

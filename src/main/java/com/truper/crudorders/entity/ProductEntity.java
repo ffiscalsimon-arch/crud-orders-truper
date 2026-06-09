@@ -25,12 +25,12 @@ public class ProductEntity {
     @JoinColumn(name="orden_id")
     private OrderEntity order;
 
-    @Column(name="codigo")
+    @Column(name="codigo", nullable = false, length = 20)
     private String code;
 
-    @Column(name="descripcion")
+    @Column(name="descripcion", nullable = false, length = 200)
     private String description;
 
-    @Column(name = "precio")
+    @Column(name = "precio", nullable = false)
     private BigDecimal price;
 }

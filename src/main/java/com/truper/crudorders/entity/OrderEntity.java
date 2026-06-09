@@ -32,5 +32,6 @@ public class OrderEntity {
     @CreationTimestamp
     private LocalDateTime dateTime;
 
+    @Column(name = "total", nullable = false)
     private BigDecimal total;
 }

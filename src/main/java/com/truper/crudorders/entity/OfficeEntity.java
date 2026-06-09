@@ -19,6 +19,6 @@ public class OfficeEntity {
     @Column(name = "sucursal_id")
     private Long id;
 
-    @Column(name = "nombre")
+    @Column(name = "nombre", nullable = false, length = 50)
     private String name;
 }
